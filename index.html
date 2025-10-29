@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>天気予報テスト</title>
+</head>
+<body>
+    <style>
+        body{
+            text-align: center;
+        }
+    </style>
+  <h1>☁️ 天気予報テスト</h1>
+  <input id="city" placeholder="都市名を入力（例：Tokyo）">
+  <button onclick="getWeather()">検索</button>
+
+  <div id="weather"></div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      const apiKey = "6b139d4e75fe0da214467ed815eeeab4";
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=ja`;
+
+      console.log("Request URL:", url); // 確認ログ
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById("weather").innerHTML = `
+          <h2>${data.name} の天気</h2>
+          <p>天気：${data.weather[0].description}</p>
+          <p>気温：${data.main.temp}℃</p>
+        `;
+      } else {
+        document.getElementById("weather").innerHTML = `
+          <p>エラー(${data.cod})：${data.message}</p>
+        `;
+        console.error("Error response:", data);
+      }
+    }
+  </script>
+</body>
+</html>
